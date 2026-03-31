@@ -1,0 +1,375 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: #93c5fd;
+}
+
+.card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+input, button, select {
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #0b1220;
+  color: #e2e8f0;
+  padding: 8px;
+}
+
+button {
+  cursor: pointer;
+  background: #1d4ed8;
+  border: none;
+}
+
+button:disabled {
+  background: #334155;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 10px;
+  color: #a7f3d0;
+}
+
+.hidden {
+  display: none;
+}
+
+.builders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.builders--single {
+  grid-template-columns: 1fr;
+  max-width: 100%;
+}
+
+.builder {
+  background: #0b1220;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.pack-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pack-card {
+  border: none;
+  border-radius: 0px;
+  padding: 2px;
+  cursor: grab;
+  background: none;
+}
+
+.pack-card:active {
+  cursor: grabbing;
+}
+
+.pack-card.disabled,
+.deck-card.disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--card-width) + 28px)), 1fr));
+  gap: 12px;
+}
+
+.deck-box {
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+  /* Title row + dropzone that fits 3 stacked cards (see --deck-stack-height) */
+  min-height: calc(1.75rem + var(--deck-stack-height) + 20px);
+  min-width: 0;
+}
+
+.deck-dropzone {
+  /* Always tall enough for 3 cards at your --card-width / --card-height / --deck-card-overlap */
+  min-height: calc(var(--deck-stack-height) + 12px);
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  padding: 6px;
+  background: #0b1220;
+}
+
+.deck-dropzone.disabled {
+  opacity: 0.8;
+  border-style: none;
+}
+
+:root {
+  --deck-card-overlap: 175px;
+  --card-width: 141.6px;
+  --card-height: 198px;
+  /* Cards per deck in this format (used only for layout math) */
+  --deck-slot-count: 3;
+  /*
+    Vertical stack height for a full deck: first card full height, each extra card
+    adds (card height − overlap). Stays ≥ one card if overlap is huge.
+  */
+  --deck-stack-height: max(
+    var(--card-height),
+    calc(
+      var(--deck-slot-count) * var(--card-height) -
+        (var(--deck-slot-count) - 1) * var(--deck-card-overlap)
+    )
+  );
+}
+
+.deck-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: var(--deck-stack-height);
+  overflow: visible;
+  padding-right: 2px;
+}
+
+.deck-card {
+  flex: 0 0 auto;
+}
+
+.deck-card + .deck-card {
+  margin-top: calc(-1 * var(--deck-card-overlap));
+}
+
+.card-face {
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: 8px;
+  border: 1px solid #334155;
+  display: block;
+  object-fit: cover;
+  background: #020617;
+}
+
+.card-face.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.empty-slot {
+  width: 100%;
+  min-height: var(--card-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.pack-list.locked {
+  opacity: 0.9;
+}
+
+.hint {
+  color: #cbd5e1;
+}
+
+.subtle {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.card-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card-preview.hidden {
+  display: none;
+}
+
+.card-preview-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+
+.card-preview-inner {
+  position: relative;
+  z-index: 1;
+  max-width: min(92vw, 420px);
+  max-height: min(88vh, 590px);
+  pointer-events: none;
+  filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.55));
+}
+
+.card-preview-img {
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 420px);
+  max-height: min(88vh, 590px);
+  border-radius: 12px;
+  display: block;
+  pointer-events: auto;
+}
+
+.card-preview-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  pointer-events: auto;
+}
+
+.card-preview-nav.hidden {
+  display: none;
+}
+
+.card-preview-nav-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.card-preview-nav-btn:hover:not(:disabled) {
+  background: #334155;
+}
+
+.card-preview-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.card-preview-counter {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  min-width: 4rem;
+  text-align: center;
+}
+
+.card-preview-fallback {
+  min-width: 280px;
+  min-height: 200px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #111827;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.1rem;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  .builders {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tag-hint {
+  margin: -6px 0 4px;
+  max-width: 36rem;
+}
+
+.match-options {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.match-options-intro {
+  margin: 0 0 12px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.match-lock-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.match-action-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.match-action-friend {
+  flex: 1;
+  min-width: min(100%, 280px);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.friend-tag-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 160px;
+}

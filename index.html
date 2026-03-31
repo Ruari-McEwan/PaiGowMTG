@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pai Gow MTG</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Pai Gow (MTG Format) - Web Prototype</h1>
+    <p class="subtitle">
+      Open a booster, build five decks of three, then lock in to find an opponent.
+    </p>
+
+    <section class="card panel">
+      <h2>1) Start</h2>
+      <div class="controls">
+        <label>
+          Your tag (for online)
+          <input id="playerName" type="text" value="Player#0000" placeholder="Name#1234" autocomplete="username" />
+        </label>
+        <p class="hint subtle tag-hint">Use a unique tag: a name, then # and a short code (letters/numbers). Friends search for this exact tag.</p>
+        <label>
+          Set
+          <select id="setCode">
+            <option value="">Loading sets...</option>
+          </select>
+        </label>
+        <button id="openPacksBtn">Open Booster</button>
+        <button id="usePresetPoolBtn" class="hidden" type="button">Use Preset Pool</button>
+      </div>
+      <p id="packStatus" class="status">No pack opened yet.</p>
+    </section>
+
+    <section id="deckBuildingSection" class="card panel hidden">
+      <h2>2) Build decks (5 × 3 cards)</h2>
+      <div class="builders builders--single">
+        <div class="builder" id="builder"></div>
+      </div>
+      <div class="match-options" id="matchOptions">
+        <p class="match-options-intro">When your five decks are full, lock in and search:</p>
+        <div id="matchLockRow" class="match-lock-row">
+          <div class="match-action-block">
+            <button type="button" id="lockRandomBtn" disabled>Lock &amp; search for random</button>
+          </div>
+          <div class="match-action-block match-action-friend">
+            <label class="friend-tag-label">
+              Friend’s tag
+              <input type="text" id="opponentTag" placeholder="FriendName#1234" autocomplete="off" />
+            </label>
+            <button type="button" id="lockFriendBtn" disabled>Lock &amp; search for friend</button>
+          </div>
+        </div>
+        <button type="button" id="unlockDecksBtn" class="hidden">Unlock decks</button>
+      </div>
+    </section>
+
+    <section id="queueSection" class="card panel hidden">
+      <h2>3) Matchmaking</h2>
+      <p class="hint" id="queueStatus">You are in the queue. Waiting for an opponent…</p>
+      <p class="hint subtle" id="queueDetail"></p>
+    </section>
+  </main>
+
+  <div id="cardPreview" class="card-preview hidden" role="dialog" aria-modal="true" aria-label="Card preview">
+    <div class="card-preview-backdrop" data-close-preview="true"></div>
+    <div class="card-preview-inner">
+      <div id="cardPreviewNav" class="card-preview-nav hidden">
+        <button type="button" id="cardPreviewPrev" class="card-preview-nav-btn" aria-label="Previous card">
+          ← Prev
+        </button>
+        <span id="cardPreviewCounter" class="card-preview-counter" aria-live="polite"></span>
+        <button type="button" id="cardPreviewNext" class="card-preview-nav-btn" aria-label="Next card">
+          Next →
+        </button>
+      </div>
+      <img id="cardPreviewImg" class="card-preview-img hidden" alt="" />
+      <div id="cardPreviewFallback" class="card-preview-fallback hidden"></div>
+    </div>
+  </div>
+
+  <script src="./matchmaking.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
