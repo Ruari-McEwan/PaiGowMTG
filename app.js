@@ -1,4 +1,4 @@
-const CARD_POOL = [
+const CARD_POOL = [ ///Initia; cardpool set incase server down
   { name: "Lightning Bolt", color: "R", type: "Instant", mv: 1, rarity: "U" },
   { name: "Giant Growth", color: "G", type: "Instant", mv: 1, rarity: "C" },
   { name: "Counterspell", color: "U", type: "Instant", mv: 2, rarity: "U" },
@@ -41,6 +41,7 @@ const CARD_POOL = [
   { name: "Seasoned Pyromancer", color: "R", type: "Creature", mv: 3, rarity: "R" }
 ];
 
+    /// Setup for Boooster opening
 const BOOSTER_SIZE = 15;
 const COMMON_SLOTS = 9;
 const UNCOMMON_SLOTS = 4;
@@ -59,7 +60,7 @@ const BASIC_LANDS = [
   { name: "Forest", color: "G", type: "Land", mv: 0, rarity: "C" }
 ];
 
-/** Pack grid: higher rarity first. Change order here to use C→M instead. */
+/** Pack grid: higher rarity first.. */
 const PACK_RARITY_ORDER = { M: 0, R: 1, U: 2, C: 3 };
 
 function compareCardsByRarityThenName(a, b) {
